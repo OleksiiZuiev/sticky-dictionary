@@ -6,7 +6,8 @@
 
 Read these before suggesting architectural or technology changes:
 - [ADR-001: Use PWA](docs/decisions/001-use-pwa.md) - Why PWA, platform constraints, revisit criteria
-- [ADR-002: Web Technology Stack](docs/decisions/002-web-stack.md) - Core tech choices and rationale
+- [ADR-002: Define Web Technology Stack](docs/decisions/002-define-web-stack.md) - Core tech choices and rationale
+- [ADR-003: Use Monorepo](docs/decisions/003-use-mono-repo.md) - Single repo for web client and API
 
 ## Project Type
 
