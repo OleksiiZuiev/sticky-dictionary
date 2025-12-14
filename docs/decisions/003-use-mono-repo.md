@@ -110,9 +110,9 @@ Better when the backend is stable, shared, or operated independently. Premature 
 
 Suggested structure:
 
-- `/apps/web` — React PWA
-- `/apps/api` — API service
-- `/packages/shared` — shared types/schemas/validators (optional)
+- `/web` — React PWA
+- `/api` — API service
+- `/shared` — shared types/schemas/validators (optional, if needed)
 
 CI/CD guideline:
 - Separate build + deploy jobs per app

@@ -5,7 +5,9 @@
       "WebSearch",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(git rm:*)"
+      "Bash(git rm:*)",
+      "Bash(git mv:*)",
+      "SlashCommand(/git-commit)"
     ]
   }
 }
