@@ -7,7 +7,8 @@
       "Bash(git commit:*)",
       "Bash(git rm:*)",
       "Bash(git mv:*)",
-      "SlashCommand(/git-commit)"
+      "SlashCommand(/git-commit)",
+      "Bash(pnpm add:*)"
     ]
   }
 }
