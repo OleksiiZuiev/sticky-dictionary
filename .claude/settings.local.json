@@ -8,7 +8,17 @@
       "Bash(git rm:*)",
       "Bash(git mv:*)",
       "SlashCommand(/git-commit)",
-      "Bash(pnpm add:*)"
+      "Bash(pnpm add:*)",
+      "Bash(dotnet --version:*)",
+      "Bash(dotnet --list-sdks:*)",
+      "Bash(dotnet new:*)",
+      "Bash(dotnet build:*)",
+      "Bash(dotnet add:*)",
+      "Bash(dotnet remove:*)",
+      "Bash(timeout 15 pnpm dev:api:*)",
+      "Bash(taskkill:*)",
+      "Skill(git-commit)"
     ]
-  }
+  },
+  "outputStyle": "Explanatory"
 }
