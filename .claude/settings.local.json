@@ -17,7 +17,8 @@
       "Bash(dotnet remove:*)",
       "Bash(timeout 15 pnpm dev:api:*)",
       "Bash(taskkill:*)",
-      "Skill(git-commit)"
+      "Skill(git-commit)",
+      "Bash(tree:*)"
     ]
   },
   "outputStyle": "Explanatory"

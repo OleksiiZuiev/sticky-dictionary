@@ -18,3 +18,16 @@ Personal dictionary app. Solo developer. Cross-platform PWA (iOS + Windows).
 
 - Simple over clever
 - Build what's needed, not what might be needed
+
+## Development Commands
+
+Use PNPM scripts from the repository root (not direct `dotnet` or `cd` commands):
+
+| Command | Description |
+|---------|-------------|
+| `pnpm dev` | Start web client (port 5173) |
+| `pnpm dev:api` | Start .NET API (port 5000) |
+| `pnpm dev:all` | Start both concurrently |
+| `pnpm build` | Build web client |
+| `pnpm build:api` | Build .NET API |
+| `pnpm lint` | Lint web client |
