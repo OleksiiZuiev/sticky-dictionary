@@ -1,2 +1,12 @@
 TODO.md
 node_modules
+
+# .NET
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+.vs/
+*.user
+*.suo
+*.cache

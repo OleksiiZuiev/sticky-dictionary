@@ -3,8 +3,14 @@
   "private": true,
   "scripts": {
     "dev": "pnpm --filter web dev",
+    "dev:api": "dotnet run --project api",
+    "dev:all": "concurrently \"pnpm dev\" \"pnpm dev:api\"",
     "build": "pnpm --filter web build",
+    "build:api": "dotnet build api",
     "preview": "pnpm --filter web preview",
     "lint": "pnpm --filter web lint"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
   }
 }
