@@ -5,9 +5,28 @@ function App() {
   const [definition, setDefinition] = useState('')
   const [definedWord, setDefinedWord] = useState('')
 
-  const handleDefine = () => {
-    setDefinedWord(inputText.trim())
-    setDefinition('cannot define yet')
+  const handleDefine = async () => {
+    const word = inputText.trim()
+    if (!word) return
+
+    setDefinedWord(word)
+    setDefinition('Loading...')
+
+    try {
+      const response = await fetch(
+        `http://localhost:5000/api/definitions?word=${encodeURIComponent(word)}`
+      )
+
+      if (!response.ok) {
+        setDefinition('Failed to get definition')
+        return
+      }
+
+      const data = await response.json()
+      setDefinition(data.definition)
+    } catch {
+      setDefinition('Error connecting to server')
+    }
   }
 
   return (
