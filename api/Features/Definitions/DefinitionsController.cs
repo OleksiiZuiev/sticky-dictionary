@@ -1,8 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using StickyDictionary.Api.Models;
-using StickyDictionary.Api.Services;
 
-namespace StickyDictionary.Api.Controllers;
+namespace StickyDictionary.Api.Features.Definitions;
 
 [ApiController]
 [Route("api/[controller]")]

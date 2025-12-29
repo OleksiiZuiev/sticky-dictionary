@@ -1,4 +1,4 @@
-namespace StickyDictionary.Api.Services;
+namespace StickyDictionary.Api.Infrastructure.Llm;
 
 public interface ILlmClient
 {

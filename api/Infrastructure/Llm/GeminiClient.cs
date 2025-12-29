@@ -1,8 +1,7 @@
 using GenerativeAI;
 using Microsoft.Extensions.Options;
-using StickyDictionary.Api.Configuration;
 
-namespace StickyDictionary.Api.Services;
+namespace StickyDictionary.Api.Infrastructure.Llm;
 
 public class GeminiClient : ILlmClient
 {

@@ -1,4 +1,6 @@
-namespace StickyDictionary.Api.Services;
+using StickyDictionary.Api.Infrastructure.Llm;
+
+namespace StickyDictionary.Api.Features.Definitions;
 
 public class DefinitionService : IDefinitionService
 {

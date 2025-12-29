@@ -1,4 +1,4 @@
-namespace StickyDictionary.Api.Configuration;
+namespace StickyDictionary.Api.Infrastructure.Llm;
 
 public class GeminiSettings
 {

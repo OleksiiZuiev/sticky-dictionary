@@ -1,5 +1,5 @@
-using StickyDictionary.Api.Configuration;
-using StickyDictionary.Api.Services;
+using StickyDictionary.Api.Features.Definitions;
+using StickyDictionary.Api.Infrastructure.Llm;
 
 var builder = WebApplication.CreateBuilder(args);
 
