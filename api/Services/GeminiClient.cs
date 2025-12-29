@@ -16,7 +16,7 @@ public class GeminiClient : ILlmClient
     public async Task<string> GetCompletionAsync(string prompt, CancellationToken cancellationToken = default)
     {
         var googleAI = new GoogleAi(_settings.ApiKey);
-        var model = googleAI.CreateGenerativeModel("models/gemini-2.0-flash-exp");
+        var model = googleAI.CreateGenerativeModel("models/gemini-2.5-flash-lite");
         var response = await model.GenerateContentAsync(prompt);
 
         return response.Text() ?? string.Empty;
