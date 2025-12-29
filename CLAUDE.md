@@ -9,6 +9,7 @@ Read these before suggesting architectural or technology changes:
 - [ADR-002: Define Web Technology Stack](docs/decisions/002-define-web-stack.md) - Core tech choices and rationale
 - [ADR-003: Use Monorepo](docs/decisions/003-use-mono-repo.md) - Single repo for web client and API
 - [ADR-004: Add .NET Web API](docs/decisions/004-add-dotnet-web-api.md) - Backend API with Controllers for dictionary functionality
+- [ADR-005: Define Test Automation Strategy](docs/decisions/005-define-test-automation-strategy.md) - TDD workflow with WebApplicationFactory for API, Vitest for web components, Playwright for E2E
 
 ## Project Type
 
