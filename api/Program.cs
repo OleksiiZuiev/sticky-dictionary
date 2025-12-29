@@ -1,9 +1,19 @@
+using StickyDictionary.Api.Configuration;
+using StickyDictionary.Api.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+// Configure Gemini settings
+builder.Services.Configure<GeminiSettings>(builder.Configuration.GetSection("Gemini"));
+
+// Register application services
+builder.Services.AddScoped<ILlmClient, GeminiClient>();
+builder.Services.AddScoped<IDefinitionService, DefinitionService>();
 
 // Add CORS for local development (frontend on Vite at port 5173)
 builder.Services.AddCors(options =>

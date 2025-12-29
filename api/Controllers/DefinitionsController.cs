@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using StickyDictionary.Api.Models;
+using StickyDictionary.Api.Services;
 
 namespace StickyDictionary.Api.Controllers;
 
@@ -7,16 +8,25 @@ namespace StickyDictionary.Api.Controllers;
 [Route("api/[controller]")]
 public class DefinitionsController : ControllerBase
 {
+    private readonly IDefinitionService _definitionService;
+
+    public DefinitionsController(IDefinitionService definitionService)
+    {
+        _definitionService = definitionService;
+    }
+
     [HttpGet]
-    public ActionResult<DefinitionResponse> GetDefinition([FromQuery] string word)
+    public async Task<ActionResult<DefinitionResponse>> GetDefinition(
+        [FromQuery] string word,
+        CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(word))
         {
             return BadRequest("Word cannot be empty");
         }
 
-        var hardcodedDefinition = $"This is a placeholder definition for \"{word}\". Real definitions coming soon!";
+        var definition = await _definitionService.GetDefinitionAsync(word, cancellationToken);
 
-        return Ok(new DefinitionResponse(word, hardcodedDefinition));
+        return Ok(new DefinitionResponse(word, definition));
     }
 }
