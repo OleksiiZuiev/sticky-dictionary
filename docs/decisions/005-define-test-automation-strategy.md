@@ -33,7 +33,7 @@ Technical constraints:
 
 ## Decision
 
-**Use a hybrid testing strategy optimized for TDD:**
+**Use integration-level testing optimized for TDD:**
 
 ### .NET API Testing
 **Integration tests with `WebApplicationFactory`** - Spin up API in-memory, test at HTTP request/response level, mock only LLM client.
@@ -47,19 +47,14 @@ Technical constraints:
 - Fast enough for TDD workflow (~100-500ms per test)
 
 ### Web Client Testing
-**Hybrid approach with component tests for TDD + E2E tests for critical paths**
+**Component tests with Vitest + React Testing Library + MSW**
 
-**Primary (TDD):** Vitest + React Testing Library + MSW
+**Approach:**
 - Component tests that render UI and simulate user interactions
 - Mock Service Worker (MSW) intercepts fetch calls at network level
 - Fast feedback (~10-50ms per test)
 - Run during development for immediate validation
-
-**Secondary (CI/CD):** Playwright for end-to-end tests
-- Small suite of critical user journeys in real browsers
-- Test actual API + web client integration
-- Run before deployment, not during TDD cycle
-- Slower but maximum confidence (~2-5s per test)
+- Tests user behavior from component perspective
 
 ---
 
@@ -137,7 +132,7 @@ Not suitable for primary testing strategy. Could be a small smoke test suite for
 
 ### Web Client Testing
 
-#### Option 1: Vitest + React Testing Library **(Chosen for TDD)**
+#### Option 1: Vitest + React Testing Library **(Chosen)**
 
 **Description**
 Component tests using Vitest (Vite-native test runner) and React Testing Library (user-centric testing). MSW mocks API calls.
@@ -157,14 +152,35 @@ Component tests using Vitest (Vite-native test runner) and React Testing Library
 - Limited PWA feature testing
 
 **Assessment**
-Perfect for TDD. Fast feedback, realistic enough, easy to maintain. Ideal for daily development.
+Perfect for TDD. Fast feedback, realistic enough, easy to maintain. Provides sufficient confidence for component-level testing while remaining fast enough for Red-Green-Refactor cycles.
 
 ---
 
-#### Option 2: Playwright E2E Only
+#### Option 2: Jest + React Testing Library
 
 **Description**
-Test only with Playwright in real browsers, running actual API and web client.
+Similar to Vitest but using Jest as the test runner.
+
+**Pros**
+- More mature ecosystem
+- Widely used in React community
+- Extensive documentation
+
+**Cons**
+- Slower than Vitest
+- Requires separate configuration from Vite
+- Different transform pipeline than development
+- More complex setup
+
+**Assessment**
+Vitest is better suited for Vite projects. No compelling reason to add Jest's complexity.
+
+---
+
+#### Option 3: E2E Only (Playwright/Cypress)
+
+**Description**
+Test only with end-to-end tests in real browsers, running actual API and web client.
 
 **Pros**
 - Maximum confidence (real browsers)
@@ -178,30 +194,10 @@ Test only with Playwright in real browsers, running actual API and web client.
 - Not suitable for TDD workflow
 - Flaky (timing issues, network)
 - Expensive to maintain
+- Too coarse-grained for quick feedback
 
 **Assessment**
-Too slow for primary testing strategy. Better as supplement for critical paths.
-
----
-
-#### Option 3: Hybrid (Vitest + Playwright) **(Chosen Overall)**
-
-**Description**
-Combine both: Vitest for TDD, Playwright for critical E2E verification.
-
-**Pros**
-- Fast feedback during development (Vitest)
-- Confidence in critical paths (Playwright)
-- Best of both worlds
-- Can scale test coverage independently
-
-**Cons**
-- Two test frameworks to maintain
-- More setup complexity
-- Need to decide which tests go where
-
-**Assessment**
-Best long-term strategy. Start with Vitest for TDD, add Playwright tests gradually for high-value scenarios.
+Too slow for primary testing strategy. Component tests provide better feedback loop for TDD.
 
 ---
 
@@ -216,13 +212,14 @@ Best long-term strategy. Start with Vitest for TDD, add Playwright tests gradual
 - **Deterministic** - mocked LLM responses ensure consistent test results
 - **No external dependencies** - tests run anywhere without API keys or services
 - **Documentation value** - integration tests serve as examples of API usage
+- **Single test framework per stack** - xUnit for API, Vitest for web (simple mental model)
 
 ### Negative
-- **Initial setup overhead** - need to configure three test frameworks
-- **Learning curve** - WebApplicationFactory, MSW, Playwright concepts to learn
-- **Two test runners** - Dotnet test for API, Vitest/Playwright for web
-- **Playwright maintenance** - E2E tests can be flaky, require more attention
+- **Initial setup overhead** - need to configure test frameworks and mocking infrastructure
+- **Learning curve** - WebApplicationFactory, MSW, React Testing Library concepts to learn
+- **Two test runners** - Dotnet test for API, Vitest for web
 - **Slightly slower than pure unit tests** - but still fast enough for TDD
+- **No real browser testing** - browser-specific bugs may not be caught
 
 ---
 
@@ -306,7 +303,6 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
 ```bash
 cd C:\work\github\OleksiiZuiev\sticky-dictionary\web
 pnpm add -D vitest @vitest/ui jsdom @testing-library/react @testing-library/jest-dom @testing-library/user-event msw
-pnpm add -D @playwright/test
 ```
 
 #### 2. Project Structure
@@ -320,10 +316,7 @@ web/
 │       └── mocks/
 │           ├── handlers.ts
 │           └── server.ts
-├── e2e/
-│   └── critical-flow.spec.ts
-├── vitest.config.ts
-└── playwright.config.ts
+└── vitest.config.ts
 ```
 
 #### 3. Example Component Test (TDD)
@@ -378,9 +371,8 @@ Add test commands to root `package.json`:
     "test": "pnpm test:api && pnpm test:web",
     "test:api": "dotnet test api.Tests",
     "test:web": "pnpm --filter web test",
-    "test:web:ui": "pnpm --filter web test:ui",
-    "test:e2e": "pnpm --filter web test:e2e",
-    "test:watch": "pnpm --filter web test:watch"
+    "test:web:watch": "pnpm --filter web test:watch",
+    "test:web:ui": "pnpm --filter web test:ui"
   }
 }
 ```
@@ -439,21 +431,23 @@ Revisit this decision if:
    - Consider splitting into unit tests for complex business logic
    - Keep integration tests for critical paths only
 
-2. **Web component tests insufficient**
-   - Add more Playwright E2E tests for complex user journeys
+2. **Need for real browser testing**
+   - Add E2E tests with Playwright or Cypress for critical user journeys
    - Consider visual regression testing for UI changes
+   - Only add if browser-specific bugs become frequent
 
-3. **Flaky E2E tests become problematic**
-   - Invest in better test infrastructure (retries, timeouts)
-   - Or reduce E2E coverage in favor of more component tests
+3. **Web component tests insufficient**
+   - May indicate need for E2E tests
+   - Or need more comprehensive component test coverage
 
 4. **Need contract testing** between API and client
    - Consider Pact or OpenAPI schema validation
-   - Could replace some E2E tests
+   - Helpful when API and client are developed by separate teams
 
 5. **Team grows beyond solo developer**
    - May need stricter test coverage requirements
    - Consider test architecture guidelines document
+   - May warrant E2E tests for deployment confidence
 
 6. **Performance testing becomes important**
    - Add benchmark tests for critical endpoints
@@ -472,7 +466,6 @@ Revisit this decision if:
 - [Vitest documentation](https://vitest.dev/)
 - [React Testing Library](https://testing-library.com/react)
 - [Mock Service Worker (MSW)](https://mswjs.io/)
-- [Playwright documentation](https://playwright.dev/)
 
 ### Test-Driven Development
 - [Test Driven Development: By Example](https://www.oreilly.com/library/view/test-driven-development/0321146530/) by Kent Beck

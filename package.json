@@ -8,7 +8,12 @@
     "build": "pnpm --filter web build",
     "build:api": "dotnet build api",
     "preview": "pnpm --filter web preview",
-    "lint": "pnpm --filter web lint"
+    "lint": "pnpm --filter web lint",
+    "test": "pnpm test:api && pnpm test:web",
+    "test:api": "dotnet test api.Tests",
+    "test:web": "pnpm --filter web test",
+    "test:web:watch": "pnpm --filter web test:watch",
+    "test:web:ui": "pnpm --filter web test:ui"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
