@@ -5,17 +5,17 @@ namespace StickyDictionary.Api.Infrastructure.Llm;
 
 public class GeminiClient : ILlmClient
 {
-    private readonly GeminiSettings _settings;
+    private readonly GoogleAi _googleAi;
 
     public GeminiClient(IOptions<GeminiSettings> settings)
     {
-        _settings = settings.Value;
+        var geminiSettings = settings.Value;
+        _googleAi = new GoogleAi(geminiSettings.ApiKey);
     }
 
     public async Task<string> GetCompletionAsync(string prompt, CancellationToken cancellationToken = default)
     {
-        var googleAI = new GoogleAi(_settings.ApiKey);
-        var model = googleAI.CreateGenerativeModel("models/gemini-2.5-flash-lite");
+        var model = _googleAi.CreateGenerativeModel("models/gemini-2.5-flash-lite");
         var response = await model.GenerateContentAsync(prompt);
 
         return response.Text() ?? string.Empty;
